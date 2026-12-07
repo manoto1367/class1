@@ -734,12 +734,81 @@ function tAttRep(){
  if(!r.tot&&S.rv=='all')return h+'<div class="card">برای پایه یا ماه انتخاب‌شده داده‌ای نیست.</div>';
  return h+(S.rv=='stu'?attStudent(r):attOverall(r))}
 
+/* ===== تب نمرات نوبت اول: مستمر، پایانی، میانگین (قابل ویرایش، برای همه کلاس‌ها) ===== */
+TABS.push('🎓 نمرات نوبت اول');CL.push(['#6a1b9a','#ab47bc']);
+var T1_TAB=TABS.length-1;XN[T1_TAB]='term1-scores';S.t1c='all';
+(function(){var st=document.createElement('style');st.textContent='.t1i.ov{border-color:#ef6c00!important;background:#fff3e0!important;color:#000!important}.t1i.fin{border-color:#1565c0}';document.head.appendChild(st)})();
+function t1stu(c){return D.students.filter(function(s){return s.grade==c.grade&&(!s.sec||s.sec==c.sec)})}
+function t1keys(){var y=String(D.user.y);return monthKeys().filter(function(k){var a=k.split('/'),m=+a[1];return a[0]==y&&m>=7&&m<=10})}
+function t1auto(id){var v=t1keys().map(function(k){return combinedAvg(id,k)}).filter(function(x){return x!=null});return mean(v)}
+function t1eff(id){var r=(D.t1&&D.t1[id])||{},auto=t1auto(id),c=r.c!=null?r.c:auto,f=r.f!=null?r.f:null,aa=(c!=null&&f!=null)?mean([c,f]):null;return{c:c,f:f,a:r.a!=null?r.a:aa,oc:r.c!=null,oa:r.a!=null}}
+function t1inp(id,fld,v,ov){return'<input type="number" step="0.01" min="0" max="20" class="t1i'+(ov?' ov':'')+(fld=='f'?' fin':'')+'" data-t1="'+id+'" data-f="'+fld+'" style="width:90px" value="'+(v==null?'':v)+'" onchange="t1set(\''+id+'\',\''+fld+'\',this.value)">'}
+function t1set(id,f,v){D.t1=D.t1||{};var r=D.t1[id]=D.t1[id]||{};v=String(v).trim();if(v===''||isNaN(+v))delete r[f];else r[f]=Math.min(20,Math.max(0,Math.round(+v*100)/100));save();t1upd(id)}
+function t1upd(id){var e=t1eff(id),m={c:[e.c,e.oc],f:[e.f,false],a:[e.a,e.oa]};Array.prototype.forEach.call(document.querySelectorAll('[data-t1="'+id+'"]'),function(i){var q=m[i.getAttribute('data-f')];i.value=q[0]==null?'':q[0];if(i.getAttribute('data-f')!='f')i.classList.toggle('ov',q[1])})}
+function t1reset(id){if(D.t1)delete D.t1[id];save();R()}
+function tTerm1(){
+ if(!D.classes.length)return'<div class="card">ابتدا در بخش مدیریت کلاس، کلاس تعریف کنید.</div>';
+ if(S.t1c!='all'&&!D.classes.some(function(c){return c.id==S.t1c}))S.t1c='all';
+ var cs=D.classes.filter(function(c){return S.t1c=='all'||c.id==S.t1c});
+ var h='<div class="card np"><h3>نمرات نوبت اول ('+esc(D.user.s)+')</h3><div class="row"><select onchange="sv(\'t1c\',this.value)"><option value="all"'+(S.t1c=='all'?' selected':'')+'>همه کلاس‌ها</option>'+D.classes.map(function(c){return'<option value="'+c.id+'"'+(S.t1c==c.id?' selected':'')+'>'+cnm(c)+'</option>'}).join('')+'</select><button class="b" onclick="window.print()">🖨 چاپ</button></div><p class="mu">نمره مستمر = میانگین نمرات ماهانه (فعالیت‌ها + آزمون ماهانه) ماه‌های مهر تا دی سال تحصیلی انتخاب‌شده. نمره پایانی را بعد از آزمون وارد کنید. ستون سوم = میانگین مستمر و پایانی. هر سه ستون قابل ویرایش‌اند؛ مقدار دستی‌شده نارنجی می‌شود و با خالی کردن خانه (یا دکمهٔ ↺) دوباره خودکار محاسبه می‌شود.</p></div>';
+ cs.forEach(function(c){var l=t1stu(c);
+  h+='<div class="card sc"><h3>'+cnm(c)+'</h3><table><tr><th>#</th><th>نام و نام خانوادگی</th><th>نمره مستمر</th><th>نمره پایانی</th><th>میانگین</th><th class="np"></th></tr>'+(l.length?l.map(function(s,i){var e=t1eff(s.id);return'<tr><td>'+fa(i+1)+'</td><td style="text-align:right">'+sname(s)+'</td><td>'+t1inp(s.id,'c',e.c,e.oc)+'</td><td>'+t1inp(s.id,'f',e.f,false)+'</td><td>'+t1inp(s.id,'a',e.a,e.oa)+'</td><td class="np"><button class="b" title="بازگشت به محاسبهٔ خودکار" onclick="t1reset(\''+s.id+'\')">↺</button></td></tr>'}).join(''):'<tr><td colspan="6" class="mu">دانش‌آموزی برای این کلاس ثبت نشده است.</td></tr>')+'</table></div>'});
+ return h}
+XP[T1_TAB]=function(){var o=[];D.classes.forEach(function(c){t1stu(c).forEach(function(s){var e=t1eff(s.id);o.push({'کلاس':c.name+' ('+c.grade+'/'+c.sec+')','نام':s.fn,'نام خانوادگی':s.ln,'نمره مستمر':e.c==null?'':e.c,'نمره پایانی':e.f==null?'':e.f,'میانگین':e.a==null?'':e.a})})});return[['نمرات نوبت اول',o]]};
+
+/* ===== تب داشبورد و نفرات برتر نوبت اول ===== */
+TABS.push('🏆 داشبورد نوبت اول');CL.push(['#ef6c00','#ffb74d']);
+var T1D_TAB=TABS.length-1;XN[T1D_TAB]='term1-top';S.t1dc='all';S.t1dn=10;
+function t1rows(cid){var o=[];D.classes.forEach(function(c){if(cid!='all'&&c.id!=cid)return;t1stu(c).forEach(function(s){o.push({c:c,s:s,e:t1eff(s.id)})})});return o}
+function t1ranked(cid){var ok=t1rows(cid).filter(function(r){return r.e.a!=null}).sort(function(a,b){return b.e.a-a.e.a});ok.forEach(function(r){r.rk=1+ok.filter(function(x){return x.e.a>r.e.a}).length});return ok}
+function t1mean(a){a=a.filter(function(x){return x!=null});return mean(a)}
+function t1fmt(v){return v==null?'-':fa(v)}
+function tTerm1Dash(){
+ if(!D.classes.length)return'<div class="card">ابتدا در بخش مدیریت کلاس، کلاس تعریف کنید.</div>';
+ if(S.t1dc!='all'&&!D.classes.some(function(c){return c.id==S.t1dc}))S.t1dc='all';
+ var rows=t1rows(S.t1dc),ok=t1ranked(S.t1dc),av=ok.map(function(r){return r.e.a}),pass=av.filter(function(x){return x>=10}).length;
+ var h='<div class="card np"><h3>داشبورد و نفرات برتر نوبت اول</h3><div class="row"><select onchange="sv(\'t1dc\',this.value)"><option value="all"'+(S.t1dc=='all'?' selected':'')+'>همه کلاس‌ها</option>'+D.classes.map(function(c){return'<option value="'+c.id+'"'+(S.t1dc==c.id?' selected':'')+'>'+cnm(c)+'</option>'}).join('')+'</select><select onchange="sv(\'t1dn\',+this.value)">'+[3,5,10,20,50].map(function(n){return'<option value="'+n+'"'+(S.t1dn==n?' selected':'')+'>'+fa(n)+' نفر برتر</option>'}).join('')+'</select><button class="b" onclick="window.print()">🖨 چاپ</button></div><p class="mu">رتبه‌بندی بر اساس ستون «میانگین» تب نمرات نوبت اول است و فقط دانش‌آموزانی که هم نمره مستمر و هم نمره پایانی دارند (یا میانگین دستی) وارد می‌شوند.</p></div>';
+ if(!ok.length)return h+'<div class="card">هنوز برای این انتخاب، میانگین نوبت اول ثبت نشده است. در تب «نمرات نوبت اول» نمره پایانی را وارد کنید.</div>';
+ var kp=[['دانش‌آموزان دارای میانگین',fa(ok.length)+' از '+fa(rows.length),'#1565c0,#64b5f6'],['میانگین کل نوبت اول',fa(mean(av)),'#6a1b9a,#ba68c8'],['بالاترین میانگین',fa(Math.max.apply(0,av)),'#00897b,#4db6ac'],['پایین‌ترین میانگین',fa(Math.min.apply(0,av)),'#e53935,#ff8a80'],['درصد قبولی (≥۱۰)',pct(pass,ok.length),'#ef6c00,#ffb74d'],['میانگین مستمر / پایانی',t1fmt(t1mean(ok.map(function(r){return r.e.c})))+' / '+t1fmt(t1mean(ok.map(function(r){return r.e.f}))),'#546e7a,#90a4ae']];
+ h+='<div class="card"><div class="kpis">'+kp.map(function(x){return'<div class="kp" style="background:linear-gradient(135deg,'+x[2]+')"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')+'</div></div>';
+ var bins=[[0,10,'زیر ۱۰','#c62828'],[10,12,'۱۰ تا ۱۲','#e65100'],[12,14,'۱۲ تا ۱۴','#f9a825'],[14,16,'۱۴ تا ۱۶','#7cb342'],[16,18,'۱۶ تا ۱۸','#2e7d32'],[18,20.01,'۱۸ تا ۲۰','#1565c0']].map(function(b){return{l:b[2],c:b[3],n:av.filter(function(x){return x>=b[0]&&x<b[1]}).length}}),mx=Math.max.apply(0,bins.map(function(b){return b.n}))||1;
+ h+='<div class="card"><h3>توزیع میانگین‌ها</h3>'+bins.map(function(b){return'<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><span style="width:70px;font-size:13px">'+b.l+'</span><span style="height:18px;border-radius:9px;background:'+b.c+';width:'+(b.n?Math.max(4,b.n/mx*70):0)+'%"></span><b>'+fa(b.n)+'</b></div>'}).join('')+'</div>';
+ if(S.t1dc=='all'&&D.classes.length>1){var cr=D.classes.map(function(c){var q=ok.filter(function(r){return r.c.id==c.id}),a=q.map(function(r){return r.e.a});return{c:c,n:q.length,m:a.length?mean(a):null,mx:a.length?Math.max.apply(0,a):null,p:a.length?a.filter(function(x){return x>=10}).length/a.length*100:null}}).sort(function(a,b){return(b.m==null?-1:b.m)-(a.m==null?-1:a.m)});
+  h+='<div class="card sc"><h3>مقایسه کلاس‌ها</h3><table><tr><th>کلاس</th><th>تعداد</th><th>میانگین کلاس</th><th>بالاترین</th><th>قبولی</th><th>نمودار</th></tr>'+cr.map(function(x){return'<tr><td>'+cnm(x.c)+'</td><td>'+fa(x.n)+'</td><td><b>'+t1fmt(x.m)+'</b></td><td>'+t1fmt(x.mx)+'</td><td>'+(x.p==null?'-':pct(Math.round(x.p),100))+'</td><td style="min-width:110px;text-align:right"><span class="pb" style="width:'+(x.m==null?0:x.m/20*100)+'px;background:#6a1b9a"></span></td></tr>'}).join('')+'</table></div>'}
+ var md=['🥇','🥈','🥉'];
+ h+='<div class="card sc"><h3>'+fa(Math.min(S.t1dn,ok.length))+' نفر برتر نوبت اول</h3><table><tr><th>رتبه</th><th>نام و نام خانوادگی</th><th>کلاس</th><th>مستمر</th><th>پایانی</th><th>میانگین</th></tr>'+ok.slice(0,S.t1dn).map(function(r){return'<tr><td>'+(r.rk<=3?md[r.rk-1]+' ':'')+fa(r.rk)+'</td><td style="text-align:right">'+sname(r.s)+'</td><td>'+cnm(r.c)+'</td><td>'+t1fmt(r.e.c)+'</td><td>'+t1fmt(r.e.f)+'</td><td><b>'+fa(r.e.a)+'</b></td></tr>'}).join('')+'</table></div>';
+ return h}
+XP[T1D_TAB]=function(){return[['نفرات برتر نوبت اول',t1ranked('all').map(function(r){return{'رتبه':r.rk,'کلاس':r.c.name+' ('+r.c.grade+'/'+r.c.sec+')','نام':r.s.fn,'نام خانوادگی':r.s.ln,'نمره مستمر':r.e.c==null?'':r.e.c,'نمره پایانی':r.e.f==null?'':r.e.f,'میانگین':r.e.a}})]]};
+
+/* ===== تب نوبت دوم: مستمر (بهمن تا اردیبهشت)، پایانی، میانگین، نمره سالانه و وضعیت ===== */
+TABS.push('📘 نوبت دوم');CL.push(['#00838f','#4dd0e1']);
+var T2_TAB=TABS.length-1;XN[T2_TAB]='term2-scores';S.t2c='all';
+(function(){var st=document.createElement('style');st.textContent='.t2bad{background:#c62828!important;color:#fff!important;font-weight:bold;-webkit-print-color-adjust:exact;print-color-adjust:exact}.t2ok{color:#1b7f4a;font-weight:bold}';document.head.appendChild(st)})();
+function r2(x){return Math.round(x*100)/100}
+function t2monthAvg(id,yy,mm){var k=yy+'/'+p2(mm),a=D.scores.filter(function(x){return x.sid==id&&x.date.slice(0,7)==k}).map(function(x){return+x.val});D.exams.filter(function(x){return x.sid==id&&+x.m==mm&&(+x.y==+D.user.y||+x.y==yy)}).forEach(function(x){a.push(+x.val)});return mean(a)}
+function t2auto(id){var y=+D.user.y,v=[[y,11],[y,12],[y+1,1],[y+1,2]].map(function(q){return t2monthAvg(id,q[0],q[1])}).filter(function(x){return x!=null});return mean(v)}
+function t2eff(id){var r=(D.t2&&D.t2[id])||{},c=r.c!=null?r.c:t2auto(id),f=r.f!=null?r.f:null,aa=(c!=null&&f!=null)?r2((c+f)/2):null,a=r.a!=null?r.a:aa,t1=t1eff(id).a,ann=(a!=null&&t1!=null)?r2(a*2+t1):null,st=ann==null?null:((ann>=30&&a>=10)?'قبول':'تجدید');return{c:c,f:f,a:a,oc:r.c!=null,oa:r.a!=null,t1:t1,ann:ann,st:st}}
+function t2inp(id,fld,v,ov){return'<input type="number" step="0.01" min="0" max="20" class="t1i'+(ov?' ov':'')+(fld=='f'?' fin':'')+'" data-t2="'+id+'" data-f="'+fld+'" style="width:90px" value="'+(v==null?'':v)+'" onchange="t2set(\''+id+'\',\''+fld+'\',this.value)">'}
+function t2set(id,f,v){D.t2=D.t2||{};var r=D.t2[id]=D.t2[id]||{};v=String(v).trim();if(v===''||isNaN(+v))delete r[f];else r[f]=Math.min(20,Math.max(0,r2(+v)));save();t2upd(id)}
+function t2upd(id){var e=t2eff(id),m={c:[e.c,e.oc],f:[e.f,false],a:[e.a,e.oa]};Array.prototype.forEach.call(document.querySelectorAll('input[data-t2="'+id+'"]'),function(i){var q=m[i.getAttribute('data-f')];i.value=q[0]==null?'':q[0];if(i.getAttribute('data-f')!='f')i.classList.toggle('ov',q[1])});
+ Array.prototype.forEach.call(document.querySelectorAll('td[data-t2="'+id+'"]'),function(td){var k=td.getAttribute('data-k');if(k=='t1')td.textContent=e.t1==null?'-':fa(e.t1);else if(k=='ann')td.textContent=e.ann==null?'-':fa(e.ann);else{td.textContent=e.st||'-';td.className=e.st=='تجدید'?'t2bad':e.st=='قبول'?'t2ok':''}})}
+function t2reset(id){if(D.t2)delete D.t2[id];save();R()}
+function tTerm2(){
+ if(!D.classes.length)return'<div class="card">ابتدا در بخش مدیریت کلاس، کلاس تعریف کنید.</div>';
+ if(S.t2c!='all'&&!D.classes.some(function(c){return c.id==S.t2c}))S.t2c='all';
+ var cs=D.classes.filter(function(c){return S.t2c=='all'||c.id==S.t2c});
+ var h='<div class="card np"><h3>نمرات نوبت دوم ('+esc(D.user.s)+')</h3><div class="row"><select onchange="sv(\'t2c\',this.value)"><option value="all"'+(S.t2c=='all'?' selected':'')+'>همه کلاس‌ها</option>'+D.classes.map(function(c){return'<option value="'+c.id+'"'+(S.t2c==c.id?' selected':'')+'>'+cnm(c)+'</option>'}).join('')+'</select><button class="b" onclick="window.print()">🖨 چاپ</button></div><p class="mu">نمره مستمر = میانگین نمرات ماهانه (فعالیت‌ها + آزمون ماهانه) ماه‌های بهمن تا اردیبهشت. نمره پایانی نوبت دوم را دستی وارد کنید. میانگین نوبت دوم = میانگین مستمر و پایانی. نمره سالانه = (میانگین نوبت دوم × ۲) + میانگین نوبت اول. اگر سالانه حداقل ۳۰ و میانگین نوبت دوم حداقل ۱۰ باشد «قبول»، در غیر این صورت «تجدید» (قرمز). مستمر، پایانی و میانگین قابل ویرایش‌اند (مقدار دستی نارنجی می‌شود؛ با خالی کردن خانه یا ↺ دوباره خودکار می‌شود).</p></div>';
+ cs.forEach(function(c){var l=t1stu(c);
+  h+='<div class="card sc"><h3>'+cnm(c)+'</h3><table><tr><th>#</th><th>نام و نام خانوادگی</th><th>نمره مستمر</th><th>نمره پایانی</th><th>میانگین نوبت دوم</th><th>میانگین نوبت اول</th><th>نمره سالانه</th><th>وضعیت</th><th class="np"></th></tr>'+(l.length?l.map(function(s,i){var e=t2eff(s.id);return'<tr><td>'+fa(i+1)+'</td><td style="text-align:right">'+sname(s)+'</td><td>'+t2inp(s.id,'c',e.c,e.oc)+'</td><td>'+t2inp(s.id,'f',e.f,false)+'</td><td>'+t2inp(s.id,'a',e.a,e.oa)+'</td><td data-t2="'+s.id+'" data-k="t1">'+(e.t1==null?'-':fa(e.t1))+'</td><td data-t2="'+s.id+'" data-k="ann"><b>'+(e.ann==null?'-':fa(e.ann))+'</b></td><td data-t2="'+s.id+'" data-k="st" class="'+(e.st=='تجدید'?'t2bad':e.st=='قبول'?'t2ok':'')+'">'+(e.st||'-')+'</td><td class="np"><button class="b" title="بازگشت به محاسبهٔ خودکار" onclick="t2reset(\''+s.id+'\')">↺</button></td></tr>'}).join(''):'<tr><td colspan="9" class="mu">دانش‌آموزی برای این کلاس ثبت نشده است.</td></tr>')+'</table></div>'});
+ return h}
+XP[T2_TAB]=function(){var o=[];D.classes.forEach(function(c){t1stu(c).forEach(function(s){var e=t2eff(s.id);o.push({'کلاس':c.name+' ('+c.grade+'/'+c.sec+')','نام':s.fn,'نام خانوادگی':s.ln,'نمره مستمر':e.c==null?'':e.c,'نمره پایانی':e.f==null?'':e.f,'میانگین نوبت دوم':e.a==null?'':e.a,'میانگین نوبت اول':e.t1==null?'':e.t1,'نمره سالانه':e.ann==null?'':e.ann,'وضعیت':e.st||''})})});return[['نوبت دوم',o]]};
+
 R=function(){
  syncTY();
  var a=document.getElementById('app');
  if(S.stu||/#student/.test(location.hash)){stuRender();return}
  if(!D.user){a.innerHTML=login()+shell(cloudMenu());return}
- var fns=[tSchool,tClasses,tStu,tWeek,tAtt,tScores,tExams,tAvg,tRep,tDash,tCardPlus,tAcc,tMonthCompare,tStudentTrend,tClassRank,tSms,tAttRep],u=D.user,fn=fns[S.tab]||tSchool;
+ var fns=[tSchool,tClasses,tStu,tWeek,tAtt,tScores,tExams,tAvg,tRep,tDash,tCardPlus,tAcc,tMonthCompare,tStudentTrend,tClassRank,tSms,tAttRep,tTerm1,tTerm1Dash,tTerm2],u=D.user,fn=fns[S.tab]||tSchool;
  a.setAttribute('style','--c:'+CL[S.tab][0]+';--c2:'+CL[S.tab][1]);
  a.innerHTML='<header><div><b>'+esc(D.school.name||'مدیریت کلاس')+'</b><br><small>'+esc(u.f+' '+u.l)+' — '+esc(u.s)+' — سال تحصیلی '+fa(u.y)+'-'+fa(+u.y+1)+'</small></div>'+cbadge()+'<button class="b d" onclick="logout()">خروج</button></header>'+shell(cloudMenu()+'<hr class="msep">'+TABS.map(function(x,i){return'<button class="'+(i==S.tab?'on':'')+'" style="--c:'+CL[i][0]+';--c2:'+CL[i][1]+'" onclick="S.menu=false;sv(\'tab\','+i+')">'+x+'</button>'}).join(''))+'<main>'+(S.tab==SMS_TAB||S.tab==ATT_TAB?'':xbar())+fn()+'</main>';
  if(S.tab==SMS_TAB)smsCnt();
