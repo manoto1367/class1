@@ -16,7 +16,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--c:#2f6fed;--c2:#7aa2ff;--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#667;--pr:#2f6fed;--bd:#dde1ea;--ok:#1b9c5a;--no:#d6403a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2030;--tx:#e8ecf5;--mu:#97a0b5;--pr:#6b9bff;--bd:#2c3448}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1224;--card:#161d36;--tx:#e8ecf5;--mu:#97a0b5;--pr:#6b9bff;--bd:#2a3354}}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.7 Vazirmatn,Tahoma,sans-serif}
 header{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -47,6 +47,28 @@ th,td{border:1px solid var(--bd);padding:5px 8px;text-align:center;font-size:14p
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}.kp{border-radius:12px;padding:10px;color:#fff;text-align:center;box-shadow:0 3px 10px #0002}.kp b{display:block;font-size:22px}.kp span{font-size:13px}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.charts svg{width:100%;height:auto}.charts text{fill:var(--tx);font-size:10px}.pb{height:8px;border-radius:4px;background:var(--c);display:inline-block;vertical-align:middle}
 @media print{@page{size:A4;margin:12mm}#app{display:block}header,nav,.hbg,.mback,.np,.mu-print-hide{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}.card{box-shadow:none;break-inside:avoid;border:0;padding:4px;margin:0 0 8px}th{background:#ddd!important;color:#000!important}table{font-size:10pt}th,td{padding:4px}}
+:root[data-theme="dark"]{--bg:#0d1224;--card:#161d36;--tx:#e8ecf5;--mu:#97a0b5;--pr:#6b9bff;--bd:#2a3354;color-scheme:dark}
+.dtt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.dtt h2{margin:0;font-size:22px}.dtt p{margin:2px 0 0;font-size:13px}
+.dks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-bottom:12px;align-items:start}
+.dc{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card),var(--bg));border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:0 6px 22px #0002}
+.dc::before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--c),var(--c2),transparent)}
+.dc h4{margin:0 0 2px;font-size:16px}.dc p{margin:0 0 10px;font-size:12px}
+.dk{display:flex;align-items:center;justify-content:space-between;gap:8px}.dkt span{display:block;font-size:12px;color:var(--mu)}.dkt b{font-size:24px;line-height:1.4}
+.dki{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 12px #0003;flex:none}
+.dst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.dst div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 4px;text-align:center}.dst b{display:block;font-size:18px}.dst span{font-size:12px;color:var(--mu)}
+.dbr{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.dbr span{flex:0 0 auto;min-width:84px}.dbr em{font-style:normal;min-width:40px;text-align:left;color:var(--mu);font-size:12px}
+.bar{flex:1;height:8px;border-radius:6px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--c),var(--c2))}
+.sch{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--bg);border-radius:14px;padding:10px;margin:8px 0;cursor:pointer}.sch.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.sch .ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c),var(--c2));flex:none}
+.sct{flex:1;min-width:0}.sct b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sct small{color:var(--mu)}
+.bdg{font-size:11px;padding:2px 8px;border-radius:8px;background:#1b9c5a33;color:#1b9c5a;border:1px solid #1b9c5a66;white-space:nowrap}.bdg.o{background:#8883;color:var(--mu);border-color:var(--bd)}
+.ib{border:0;background:none;cursor:pointer;font-size:15px;padding:4px;color:inherit}
+.dc table th{background:transparent;color:var(--mu);border:0;border-bottom:1px solid var(--bd);font-weight:600;font-size:13px}.dc table td{border:0;border-bottom:1px solid var(--bd)}
+.hrt{display:flex;gap:6px;align-items:center}.hrt select{background:#fff2;color:#fff;border:1px solid #fff5;max-width:170px}.hrt select option{color:#000}.thb{padding:5px 10px!important;background:#fff2!important}
+.nvh{display:flex;align-items:center;gap:10px;padding:2px 4px 8px}.nvi{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,#4f6df5,#22d3ee)}
+.sub{display:flex;flex-direction:column;gap:6px;padding-right:10px;border-right:2px solid var(--bd)}
+.nuser{margin-top:auto;display:flex;gap:10px;align-items:center;border:1px solid var(--bd);border-radius:14px;padding:8px;background:var(--bg)}.nav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,#7c4dff,#4f6df5);flex:none}
 </style>
 <script>/*!
 
@@ -803,17 +825,131 @@ function tTerm2(){
  return h}
 XP[T2_TAB]=function(){var o=[];D.classes.forEach(function(c){t1stu(c).forEach(function(s){var e=t2eff(s.id);o.push({'کلاس':c.name+' ('+c.grade+'/'+c.sec+')','نام':s.fn,'نام خانوادگی':s.ln,'نمره مستمر':e.c==null?'':e.c,'نمره پایانی':e.f==null?'':e.f,'میانگین نوبت دوم':e.a==null?'':e.a,'میانگین نوبت اول':e.t1==null?'':e.t1,'نمره سالانه':e.ann==null?'':e.ann,'وضعیت':e.st||''})})});return[['نوبت دوم',o]]};
 
+/* ===== چند مدرسه‌ای + داشبورد مدرسه (صفحه شروع) ===== */
+var ROOT=null,ACT='';
+TABS.push('🏠 داشبورد مدرسه');CL.push(['#4f6df5','#22d3ee']);
+var HOME=TABS.length-1;XN[HOME]='school-dashboard';
+function blankSchool(n,p){return{school:{name:n||'',principal:p||''},classes:[],students:[],att:{},scores:[],exams:[]}}
+function fixSchool(sc){sc.school=sc.school||{name:'',principal:''};['classes','students','scores','exams'].forEach(function(k){if(!Array.isArray(sc[k]))sc[k]=[]});if(!sc.att||typeof sc.att!='object')sc.att={};delete sc.u;return sc}
+function normRoot(d,user){
+ var r;
+ if(d&&d.v===2&&d.schools&&Array.isArray(d.order)){
+  r={v:2,order:d.order.filter(function(id){return d.schools[id]}),schools:d.schools,user:user||null};
+  Object.keys(d.schools).forEach(function(id){if(r.order.indexOf(id)<0)r.order.push(id)})
+ }else{
+  var id=uid(),sc=Object.assign(blankSchool(),d||{});
+  user=user||sc.user||null;delete sc.user;
+  r={v:2,order:[id],schools:{},user:user};r.schools[id]=sc}
+ if(!r.order.length){var i2=uid();r.schools[i2]=blankSchool();r.order=[i2]}
+ r.order.forEach(function(id){fixSchool(r.schools[id]);delete r.schools[id].user});
+ return r}
+/* کاربر (دبیر/مدیر) بین همه‌ی مدرسه‌ها مشترک است */
+function bindUser(sc){Object.defineProperty(sc,'user',{get:function(){return ROOT.user},set:function(v){ROOT.user=v},enumerable:false,configurable:true})}
+function setActive(id){if(!ROOT.schools[id])id=ROOT.order[0];ACT=id;lss('cm_act',id);D=ROOT.schools[id];bindUser(D);syncTY()}
+function resetS(){PEND={};S.cls='';S.gr='';S.sid='';S.ss='';S.kg='';S.ks='';S.kt='';S.kmkey='';S.mcg='';S.mcs='';S.mcid='';S.trg='';S.trs='';S.trid='';S.rkg='';S.rks='';S.rkm='';S.rg='';S.rm='';S.rs='';S.rv='all';S.rall=false;S.t1c='all';S.t1dc='all';S.t2c='all';S.sg='';S.sel={};S.smsQ=null;S.avs='all';S.avv='';S.dg='';S.ds='';S.gv='';S.sm=null}
+/* ذخیره و همگام‌سازی ابری: همه‌ی مدرسه‌ها با هم */
+saveLocal=function(){lss('cm_d',JSON.stringify(ROOT))};
+cPayload=function(){var p=Object.assign({},ROOT);delete p.user;p.u=ROOT.user||CS.lastU||null;return p};
+cApply=function(d){var u=d.u;delete d.u;CS.lastU=u;var lu=window._lu||(ROOT&&ROOT.user)||u||null;ROOT=normRoot(d,null);ROOT.user=lu;setActive(lsg('cm_act')||ACT);resetS();saveLocal();window._lu=null};
+bak=function(){dl(JSON.stringify(ROOT),'class-backup-all-schools.json')};
+rest=function(i){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);
+ if(d&&d.v===2&&d.schools){if(!confirm('همه‌ی مدرسه‌های فعلی با مدرسه‌های داخل فایل جایگزین شوند؟'))return;var u=ROOT.user;ROOT=normRoot(d,null);ROOT.user=u;setActive(ACT)}
+ else{var id=uid(),sc=fixSchool(Object.assign(blankSchool(),d));delete sc.user;ROOT.schools[id]=sc;ROOT.order.push(id);setActive(id);alert('فایل پشتیبان قدیمی (یک مدرسه) به‌عنوان یک مدرسه‌ی جدید اضافه شد')}
+ resetS();save();R()}catch(e){alert('فایل نامعتبر است')}};r.readAsText(f)};
+/* انتشار کارنامه‌ی دانش‌آموزان همه‌ی مدرسه‌ها */
+pushCards=async function(force){
+ if(!CS.s)return 0;var H={};try{H=JSON.parse(lsg('cm_ch')||'{}')}catch(e){}
+ var items=[],hs={},keep=D;
+ ROOT.order.forEach(function(id){var sc=ROOT.schools[id];if(!sc)return;D=sc;bindUser(sc);syncTY();
+  sc.students.filter(function(s){return s.uname}).forEach(function(s){var c=cardOf(s),h=hstr(JSON.stringify(c));hs[s.uname]=h;if(force||H[s.uname]!==h)items.push({username:s.uname,card:c})})});
+ D=keep;syncTY();
+ if(!items.length)return 0;
+ var r=await sbq('/rest/v1/rpc/cm_push_cards',{method:'POST',body:JSON.stringify({p_cards:items})});if(!r.ok)throw new Error(r.status);var n=await r.json();if(n>=0){items.forEach(function(it){H[it.username]=hs[it.username]});lss('cm_ch',JSON.stringify(H))}return n};
+/* مدیریت مدرسه‌ها */
+function goSchool(id){if(!ROOT.schools[id]||id==ACT)return;setActive(id);resetS();S.menu=false;R()}
+function addSchool(){var n=$v('nsn'),p=$v('nsp');if(!n)return alert('نام مدرسه را وارد کنید');
+ if(ROOT.order.some(function(id){return sKey(ROOT.schools[id].school.name)==sKey(n)}))return alert('مدرسه‌ای با این نام قبلاً ثبت شده است');
+ var id=uid();ROOT.schools[id]=blankSchool(n,p);ROOT.order.push(id);setActive(id);resetS();save();R()}
+function renSchool(id){var sc=ROOT.schools[id];if(!sc)return;var n=prompt('نام مدرسه:',sc.school.name||'');if(n==null)return;n=n.trim();if(!n)return alert('نام مدرسه نمی‌تواند خالی باشد');sc.school.name=n;save();R()}
+function delSchool(id){var sc=ROOT.schools[id];if(!sc)return;if(ROOT.order.length<2)return alert('حداقل یک مدرسه باید بماند');
+ var nm=sc.school.name||'مدرسه بدون نام';
+ if(!confirm('مدرسه «'+nm+'» با '+fa(sc.classes.length)+' کلاس و '+fa(sc.students.length)+' دانش‌آموز و همه‌ی نمرات و حضور و غیابش حذف شود؟\nاین کار قابل بازگشت نیست (پیش از آن از مدرسه‌ها پشتیبان بگیرید).'))return;
+ sc.students.forEach(function(s){if(s.uname){hClear(s.uname);if(CS.s)rpcT('cm_remove_login',{p_username:s.uname})}});
+ delete ROOT.schools[id];ROOT.order=ROOT.order.filter(function(x){return x!=id});
+ if(ACT==id){setActive(ROOT.order[0]);resetS()}
+ save();R()}
+function schoolOpts(){return ROOT.order.map(function(id){return'<option value="'+id+'" '+(id==ACT?'selected':'')+'>'+esc(ROOT.schools[id].school.name||'مدرسه بدون نام')+'</option>'}).join('')}
+function schoolSel(){return'<select aria-label="مدرسه" onchange="goSchool(this.value)">'+schoolOpts()+'</select>'}
+/* تم تیره/روشن */
+function effTheme(){var t=document.documentElement.getAttribute('data-theme');return t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function thm(){var n=effTheme()=='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);lss('cm_theme',n);R()}
+/* ===== داشبورد مدرسه ===== */
+function fm(v){return v==null?'-':fa(String(v).replace('.','٫'))}
+function pc(x,t){return fa(t?Math.round(x/t*100):0)+'٪'}
+function nSess(c){var n=0;for(var k in(c.sched||{}))if(c.sched[k])n++;return n}
+function sStats(sc){var a=0;sc.classes.forEach(function(c){a+=nSess(c)});return{cls:sc.classes.length,stu:sc.students.length,acc:sc.students.filter(function(s){return s.uname}).length,ses:a}}
+function dkpi(ic,lb,vl,g){return'<div class="dc dk"><div class="dkt"><span>'+lb+'</span><b>'+vl+'</b></div><div class="dki" style="background:linear-gradient(135deg,'+g+')">'+ic+'</div></div>'}
+function dbar(lb,v,max,txt){var w=v==null?0:Math.max(2,Math.min(100,v/max*100));return'<div class="dbr"><span>'+lb+'</span><div class="bar"><i style="width:'+w+'%"></i></div><em>'+txt+'</em></div>'}
+function dtile(v,l){return'<div><b>'+v+'</b><span>'+l+'</span></div>'}
+function tHome(){
+ var st=sStats(D),today=T[0]+'/'+p2(T[1])+'/'+p2(T[2]),A={p:0,a:0,l:0,e:0},tA={p:0,a:0,l:0,e:0},cA={},days=0;
+ for(var k in D.att){days++;var kk=k.split('|'),isT=kk[0]==today,o=cA[kk[1]]=cA[kk[1]]||{p:0,a:0,l:0,e:0};
+  for(var sid in D.att[k])for(var pp in D.att[k][sid]){var v=D.att[k][sid][pp];if(A[v]==null)continue;A[v]++;o[v]++;if(isT)tA[v]++}}
+ var tot=A.p+A.a+A.l+A.e,val=function(x){return+x.val},nm=D.school.name||'مدرسه بدون نام';
+ var h='<div class="dtt"><div><h2>داشبورد مدرسه</h2><p class="mu">خلاصه‌ای از وضعیت مدرسه و کلاس‌ها — <b>'+esc(nm)+'</b></p></div><button class="b" onclick="sv(\'tab\',1)">🏫 مدیریت کلاس</button></div>';
+ h+='<div class="dks">'+dkpi('💻','کلاس‌ها',fa(st.cls),'#4f6df5,#22d3ee')+dkpi('🎓','دانش‌آموزان',fa(st.stu),'#4f6df5,#22d3ee')+dkpi('📅','جلسات هفتگی',fa(st.ses),'#4f6df5,#22d3ee')+dkpi('🔑','حساب‌های دانش‌آموزی',fa(st.acc)+' از '+fa(st.stu),'#4f6df5,#22d3ee')+'</div>';
+ if(!st.cls)h+='<div class="dc" style="margin-bottom:12px"><h4>شروع کار با «'+esc(nm)+'»</h4><p class="mu">برای این مدرسه هنوز کلاسی تعریف نشده است. ابتدا مشخصات مدرسه و کلاس‌ها را وارد کنید؛ اطلاعات هر مدرسه جدا نگه داشته می‌شود.</p><div class="row"><button class="b" onclick="sv(\'tab\',0)">🏫 مشخصات مدرسه</button><button class="b" onclick="sv(\'tab\',1)">📚 تعریف کلاس</button><button class="b" onclick="sv(\'tab\',2)">🎓 افزودن دانش‌آموز</button></div></div>';
+ /* حضور و غیاب */
+ h+='<div class="dc" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><h4>حضور و غیاب</h4><button class="b" onclick="sv(\'tab\','+ATT_TAB+')">گزارش کامل</button></div><p class="mu">'+fa(days)+' روز-کلاس ثبت شده؛ امروز: '+fa(tA.p)+' حاضر · '+fa(tA.a)+' غایب</p>';
+ h+='<div class="dst">'+dtile(fa(A.p),'حاضر')+dtile(fa(A.a),'غایب')+dtile(fa(A.l),'تأخیر')+dtile(fa(A.e),'مرخصی')+'</div>';
+ h+=dbar('درصد حضور',tot?A.p/tot*100:0,100,pc(A.p,tot))+dbar('درصد غیبت',tot?A.a/tot*100:0,100,pc(A.a,tot))+'</div>';
+ /* مدرسه‌ها */
+ var ta=0,tc=0,ts=0;ROOT.order.forEach(function(id){var q=sStats(ROOT.schools[id]);tc+=q.cls;ts+=q.stu;ta++});
+ var sh='<div class="dc"><h4>مدرسه‌ها</h4><p class="mu">جابه‌جایی بین مدرسه‌ها؛ داده‌ها جدا و محفوظ می‌مانند · مجموع: '+fa(ta)+' مدرسه، '+fa(tc)+' کلاس، '+fa(ts)+' دانش‌آموز</p>';
+ ROOT.order.forEach(function(id){var sc=ROOT.schools[id],q=sStats(sc),on=id==ACT;
+  sh+='<div class="sch'+(on?' on':'')+'" onclick="goSchool(\''+id+'\')"><span class="ico">🏫</span><div class="sct"><b>'+esc(sc.school.name||'مدرسه بدون نام')+'</b><small>'+fa(q.cls)+' کلاس · '+fa(q.stu)+' دانش‌آموز</small></div><span class="bdg'+(on?'':' o')+'">'+(on?'فعال':'ورود')+'</span><button class="ib" title="تغییر نام" onclick="event.stopPropagation();renSchool(\''+id+'\')">✏️</button>'+(ROOT.order.length>1?'<button class="ib" title="حذف مدرسه" onclick="event.stopPropagation();delSchool(\''+id+'\')">🗑</button>':'')+'</div>'});
+ sh+='<div class="row" style="margin-top:8px"><input id="nsn" placeholder="نام مدرسه‌ی جدید" style="flex:1;min-width:130px"><input id="nsp" placeholder="نام مدیر (اختیاری)" style="flex:1;min-width:120px"><button class="b" onclick="addSchool()">＋ افزودن مدرسه</button></div></div>';
+ /* آزمون و حساب‌ها */
+ var em=D.exams.length?mean(D.exams.map(val)):null,noacc=st.stu-st.acc;
+ var ex='<div class="dc"><div class="row" style="justify-content:space-between"><h4>آزمون ماهانه و حساب‌ها</h4><button class="b" onclick="sv(\'tab\',11)">مشاهده حساب‌ها</button></div><p class="mu">خلاصه آزمون‌ها و ورود دانش‌آموزان</p><div class="dst" style="grid-template-columns:repeat(2,1fr)">'+dtile(fm(em),'میانگین آزمون')+dtile(fa(D.exams.length),'نمره آزمون')+dtile(fa(noacc),'بدون حساب')+dtile(fa(st.acc),'حساب فعال')+'</div>'+dbar('پوشش حساب‌ها',st.stu?st.acc/st.stu*100:0,100,pc(st.acc,st.stu))+'</div>';
+ /* نمرات */
+ var sc2='<div class="dc"><div class="row" style="justify-content:space-between"><h4>نمرات</h4><button class="b" onclick="sv(\'tab\',5)">ثبت نمره</button></div><p class="mu">'+fa(D.scores.length)+' نمره ثبت شده</p>';
+ TY.forEach(function(t,i){var m=D.scores.filter(function(x){return x.type==i}).map(val);sc2+=dbar(esc(t),m.length?mean(m):null,20,fm(m.length?mean(m):null))});
+ sc2+='</div>';
+ h+='<div class="dgrid">'+sh+ex+sc2+'</div>';
+ /* وضعیت کلاس‌ها */
+ var tb='<div class="dc sc"><h4>وضعیت کلاس‌ها</h4><p class="mu">دانش‌آموز، جلسه‌ها، غیبت و میانگین نمرات هر کلاس</p><table><tr><th>کلاس</th><th>دانش‌آموز</th><th>جلسه در هفته</th><th>حاضر</th><th>غایب</th><th>میانگین نمرات</th></tr>';
+ if(!D.classes.length)tb+='<tr><td colspan="6" class="mu">کلاسی تعریف نشده است</td></tr>';
+ D.classes.forEach(function(c){var l=t1stu(c),ids={};l.forEach(function(s){ids[s.id]=1});var q=cA[c.id]||{p:0,a:0},m=mean(D.scores.filter(function(x){return ids[x.sid]}).map(val));
+  tb+='<tr><td>'+cnm(c)+'</td><td>'+fa(l.length)+'</td><td>'+fa(nSess(c))+'</td><td>'+fa(q.p)+'</td><td>'+fa(q.a)+'</td><td>'+fm(m)+'</td></tr>'});
+ return h+tb+'</table></div>'}
+/* ===== منوی کناری مانند پنل مدرسه ===== */
+function grpOpen(){return S.grp===undefined?!(S.tab==HOME||S.tab==11):S.grp}
+function navHtml(){
+ var nm=D.school.name||'مدرسه بدون نام',u=D.user||{},ini=((u.f||'').charAt(0)+(u.l||'').charAt(0))||'؟';
+ var btn=function(i,lb){return'<button class="'+(i==S.tab?'on':'')+'" style="--c:'+CL[i][0]+';--c2:'+CL[i][1]+'" onclick="S.menu=false;S.grp=undefined;sv(\'tab\','+i+')">'+lb+'</button>'};
+ var open=grpOpen(),h='<div class="nvh"><div class="nvi">🎓</div><div><b>پنل مدرسه</b><div class="mu" style="font-size:12px">'+esc(nm)+'</div></div></div>';
+ h+='<div class="mcl"><b>🏫 مدرسه‌ی فعال</b><select style="width:100%" onchange="goSchool(this.value)">'+schoolOpts()+'</select><div class="mu" style="font-size:12px">فقط اطلاعات همین مدرسه نمایش داده می‌شود.</div></div>';
+ h+=btn(HOME,TABS[HOME])+btn(11,TABS[11]);
+ h+='<button style="--c:#6a1b9a;--c2:#ab47bc" onclick="S.grp='+(!open)+';R()">'+(open?'▾':'◂')+' 🗂 مدیریت کلاس</button>';
+ if(open){h+='<div class="sub">';for(var i=0;i<HOME;i++)if(i!=11)h+=btn(i,TABS[i]);h+='</div>'}
+ return h+'<hr class="msep">'+cloudMenu()+'<div class="nuser"><div class="nav">'+esc(ini)+'</div><div><b>'+esc((u.f||'')+' '+(u.l||''))+'</b><div class="mu" style="font-size:12px">'+esc(u.s||'')+'</div></div></div>'}
+var _dl0=doLogin;doLogin=function(){S.tab=HOME;S.grp=undefined;_dl0()};
 R=function(){
  syncTY();
  var a=document.getElementById('app');
  if(S.stu||/#student/.test(location.hash)){stuRender();return}
  if(!D.user){a.innerHTML=login()+shell(cloudMenu());return}
- var fns=[tSchool,tClasses,tStu,tWeek,tAtt,tScores,tExams,tAvg,tRep,tDash,tCardPlus,tAcc,tMonthCompare,tStudentTrend,tClassRank,tSms,tAttRep,tTerm1,tTerm1Dash,tTerm2],u=D.user,fn=fns[S.tab]||tSchool;
+ if(!CL[S.tab])S.tab=HOME;
+ var fns=[tSchool,tClasses,tStu,tWeek,tAtt,tScores,tExams,tAvg,tRep,tDash,tCardPlus,tAcc,tMonthCompare,tStudentTrend,tClassRank,tSms,tAttRep,tTerm1,tTerm1Dash,tTerm2,tHome],u=D.user,fn=fns[S.tab]||tHome;
  a.setAttribute('style','--c:'+CL[S.tab][0]+';--c2:'+CL[S.tab][1]);
- a.innerHTML='<header><div><b>'+esc(D.school.name||'مدیریت کلاس')+'</b><br><small>'+esc(u.f+' '+u.l)+' — '+esc(u.s)+' — سال تحصیلی '+fa(u.y)+'-'+fa(+u.y+1)+'</small></div>'+cbadge()+'<button class="b d" onclick="logout()">خروج</button></header>'+shell(cloudMenu()+'<hr class="msep">'+TABS.map(function(x,i){return'<button class="'+(i==S.tab?'on':'')+'" style="--c:'+CL[i][0]+';--c2:'+CL[i][1]+'" onclick="S.menu=false;sv(\'tab\','+i+')">'+x+'</button>'}).join(''))+'<main>'+(S.tab==SMS_TAB||S.tab==ATT_TAB?'':xbar())+fn()+'</main>';
+ a.innerHTML='<header><div><b>'+esc(D.school.name||'مدرسه بدون نام')+'</b><br><small>'+esc(u.f+' '+u.l)+' — '+esc(u.s)+' — سال تحصیلی '+fa(u.y)+'-'+fa(+u.y+1)+'</small></div><div class="hrt np">'+schoolSel()+'<button class="b thb" onclick="thm()" title="تم تیره/روشن">'+(effTheme()=='dark'?'☀️':'🌙')+'</button></div>'+cbadge()+'<button class="b d" onclick="logout()">خروج</button></header>'+shell(navHtml())+'<main>'+(S.tab==SMS_TAB||S.tab==ATT_TAB||S.tab==HOME?'':xbar())+fn()+'</main>';
  if(S.tab==SMS_TAB)smsCnt();
 };
-
+/* راه‌اندازی: تبدیل داده‌ی قدیمی (یک مدرسه) به ساختار چندمدرسه‌ای */
+(function(){var th=lsg('cm_theme');if(th)document.documentElement.setAttribute('data-theme',th);
+ var d=D;ROOT=normRoot(d,d&&d.user);ROOT.user=ROOT.user||null;
+ setActive(lsg('cm_act')||ROOT.order[0]);saveLocal();S.tab=HOME})();
 R();
 </script>
 </body>
