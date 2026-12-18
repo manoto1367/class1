@@ -69,6 +69,94 @@ th,td{border:1px solid var(--bd);padding:5px 8px;text-align:center;font-size:14p
 .nvh{display:flex;align-items:center;gap:10px;padding:2px 4px 8px}.nvi{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,#4f6df5,#22d3ee)}
 .sub{display:flex;flex-direction:column;gap:6px;padding-right:10px;border-right:2px solid var(--bd)}
 .nuser{margin-top:auto;display:flex;gap:10px;align-items:center;border:1px solid var(--bd);border-radius:14px;padding:8px;background:var(--bg)}.nav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,#7c4dff,#4f6df5);flex:none}
+/* ===== لایه سه‌بعدی (3D) ===== */
+body.d3{--ex:rgba(20,30,70,.28);--hl:rgba(255,255,255,.55);
+background:radial-gradient(1200px 600px at 80% -10%,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%),radial-gradient(900px 500px at 0% 100%,color-mix(in srgb,var(--c2) 20%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+body.d3::before{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:55vh;z-index:-1;pointer-events:none;
+background:linear-gradient(var(--bd) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,var(--bd) 1px,transparent 1px) 0 0/60px 60px;
+transform:perspective(500px) rotateX(62deg);transform-origin:50% 100%;opacity:.55;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.d3{--ex:rgba(0,0,0,.55);--hl:rgba(255,255,255,.12)}}
+:root[data-theme="dark"] body.d3{--ex:rgba(0,0,0,.55);--hl:rgba(255,255,255,.12)}
+/* هدر: تخته شناور */
+body.d3 header{position:relative;border-radius:0 0 22px 22px;box-shadow:0 1px 0 var(--hl) inset,0 14px 0 -8px color-mix(in srgb,var(--c) 70%,#000),0 22px 34px var(--ex);z-index:5}
+/* کارت‌ها: صفحه‌های ضخیم با لبهٔ عمق‌دار */
+body.d3 main>*{animation:d3in .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes d3in{from{opacity:0;transform:rotateX(-14deg) translateY(26px) translateZ(-60px)}to{opacity:1;transform:none}}
+body.d3 .card,body.d3 .dc,body.d3 .mcl,body.d3 .nuser{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));transition:transform .25s ease,box-shadow .25s ease;will-change:transform;
+box-shadow:0 1px 0 var(--hl) inset,0 2px 0 color-mix(in srgb,var(--bd) 80%,#000),0 5px 0 color-mix(in srgb,var(--bd) 60%,#000),0 8px 0 -1px color-mix(in srgb,var(--bd) 40%,#000),0 18px 30px var(--ex)}
+body.d3 .card.tl,body.d3 .dc.tl,body.d3 .kp.tl,body.d3 .sch.tl{transition:transform .06s linear,box-shadow .25s}
+body.d3 .card:hover,body.d3 .dc:hover{--tz:14px;box-shadow:0 1px 0 var(--hl) inset,0 2px 0 color-mix(in srgb,var(--bd) 80%,#000),0 5px 0 color-mix(in srgb,var(--bd) 60%,#000),0 8px 0 -1px color-mix(in srgb,var(--bd) 40%,#000),0 30px 44px var(--ex)}
+body.d3 .card>h3,body.d3 .dc>h4{transform:translateZ(26px);text-shadow:0 2px 0 var(--hl),0 4px 8px var(--ex)}
+body.d3 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px 260px at var(--gx,20%) var(--gy,0%),rgba(255,255,255,.16),transparent 60%)}
+body.d3 .card{position:relative}
+/* کاشی‌های آماری: مکعب */
+body.d3 .kp{position:relative;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s;border-radius:14px;
+box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -6px 0 rgba(0,0,0,.18) inset,0 6px 0 rgba(0,0,0,.28),0 12px 0 -2px rgba(0,0,0,.14),0 20px 24px var(--ex)}
+body.d3 .kp b{transform:translateZ(22px);text-shadow:0 3px 0 rgba(0,0,0,.25),0 8px 12px rgba(0,0,0,.25)}
+body.d3 .kp span{transform:translateZ(12px);display:block}
+body.d3 .dki,body.d3 .nvi,body.d3 .sch .ico,body.d3 .nav{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -4px 0 rgba(0,0,0,.2) inset,0 5px 0 rgba(0,0,0,.28),0 10px 14px var(--ex);transform:translateZ(18px)}
+body.d3 .dki:hover,body.d3 .nvi:hover{transform:translateZ(18px) rotateY(180deg);transition:transform .7s}
+/* دکمه‌ها: کلید برجسته */
+body.d3 button.b,body.d3 .thb{position:relative;border-radius:11px;transform:translateY(0);transition:transform .08s,box-shadow .08s,filter .2s;
+box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 5px 0 color-mix(in srgb,var(--c) 55%,#000),0 9px 14px var(--ex)}
+body.d3 button.b:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 7px 0 color-mix(in srgb,var(--c) 55%,#000),0 14px 18px var(--ex)}
+body.d3 button.b:active,body.d3 .thb:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 0 0 color-mix(in srgb,var(--c) 55%,#000),0 2px 4px var(--ex)}
+body.d3 button.d{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 5px 0 #8e1f1b,0 9px 14px var(--ex)}
+body.d3 button.d:hover{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 7px 0 #8e1f1b,0 14px 18px var(--ex)}
+body.d3 button.d:active{box-shadow:0 0 0 #8e1f1b,0 2px 4px var(--ex)}
+/* ورودی‌ها: فرورفته */
+body.d3 input,body.d3 select,body.d3 textarea{box-shadow:inset 0 3px 6px var(--ex),inset 0 -1px 0 var(--hl);transition:box-shadow .2s,transform .2s}
+body.d3 input:focus,body.d3 select:focus,body.d3 textarea:focus{outline:0;transform:translateZ(8px) translateY(-1px);box-shadow:inset 0 2px 4px var(--ex),0 0 0 3px color-mix(in srgb,var(--c) 40%,transparent),0 10px 18px var(--ex)}
+/* منوی کشویی */
+body.d3 nav{transform-origin:100% 50%;transform:perspective(1000px) rotateY(-60deg) translateX(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s;box-shadow:-14px 0 0 -6px color-mix(in srgb,var(--c) 60%,#000),-24px 0 44px var(--ex)}
+body.d3 nav.open{transform:perspective(1000px) rotateY(0) translateX(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+body.d3 nav button{border-radius:12px;transform:translateZ(0);transition:transform .15s,box-shadow .15s;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000),0 8px 10px var(--ex)}
+body.d3 nav button:hover{transform:translateX(-6px) translateZ(14px)}
+body.d3 nav button:active{transform:translateY(4px);box-shadow:0 0 0 var(--c)}
+body.d3 nav button.on{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 5px 0 color-mix(in srgb,var(--c) 45%,#000),0 12px 18px var(--ex);transform:translateX(-8px) translateZ(16px)}
+body.d3 .hbg{box-shadow:0 1px 0 var(--hl) inset,0 5px 0 color-mix(in srgb,var(--bd) 50%,#000),0 12px 18px var(--ex);transition:transform .1s,box-shadow .1s}
+body.d3 .hbg:active{transform:translateY(5px);box-shadow:0 0 0 #000,0 2px 4px var(--ex)}
+body.d3 .hbg i{box-shadow:0 2px 0 rgba(0,0,0,.25)}
+/* جدول‌ها: ردیف‌های برجسته */
+body.d3 table{border-collapse:separate;border-spacing:0 5px;border:0}
+body.d3 th,body.d3 td{border:0;border-top:1px solid var(--hl);background:var(--card)}
+body.d3 td{box-shadow:0 3px 0 color-mix(in srgb,var(--bd) 70%,#000);transition:transform .15s,box-shadow .15s}
+body.d3 td:first-child,body.d3 th:first-child{border-radius:0 10px 10px 0}body.d3 td:last-child,body.d3 th:last-child{border-radius:10px 0 0 10px}
+body.d3 th{background:linear-gradient(180deg,var(--c2),var(--c));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 55%,#000),0 8px 10px var(--ex);position:sticky;top:0}
+body.d3 tr:hover td{transform:translateY(-2px) translateZ(8px);box-shadow:0 5px 0 color-mix(in srgb,var(--bd) 70%,#000),0 12px 14px var(--ex)}
+body.d3 .dc table th{background:transparent;box-shadow:none}body.d3 .dc table td{box-shadow:none;background:transparent}
+/* تقویم */
+body.d3 .cal .dd{background:var(--card);box-shadow:0 1px 0 var(--hl) inset,0 3px 0 color-mix(in srgb,var(--bd) 70%,#000);transition:transform .1s,box-shadow .1s}
+body.d3 .cal .dd:hover{transform:translateY(-2px) translateZ(8px)}
+body.d3 .cal .dd.on{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 4px 0 color-mix(in srgb,var(--c) 55%,#000),0 8px 12px var(--ex);transform:translateY(-3px) translateZ(12px)}
+/* نوارهای پیشرفت: استوانه */
+body.d3 .bar,body.d3 .pb{box-shadow:inset 0 3px 5px var(--ex),0 1px 0 var(--hl);height:11px}
+body.d3 .bar i{box-shadow:0 2px 0 rgba(255,255,255,.45) inset,0 -3px 3px rgba(0,0,0,.25) inset,0 0 8px color-mix(in srgb,var(--c) 60%,transparent)}
+body.d3 .pb{box-shadow:0 2px 0 rgba(255,255,255,.4) inset,0 -3px 3px rgba(0,0,0,.25) inset,0 3px 6px var(--ex);height:11px}
+/* آیتم‌ها و نشان‌ها */
+body.d3 .sch{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s,box-shadow .2s;box-shadow:0 1px 0 var(--hl) inset,0 4px 0 color-mix(in srgb,var(--bd) 70%,#000),0 10px 14px var(--ex)}
+body.d3 .sch:hover{transform:translateY(-3px) translateZ(12px)}
+body.d3 .sch:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd)}
+body.d3 .sch.on{box-shadow:0 0 0 1px var(--c) inset,0 4px 0 color-mix(in srgb,var(--c) 50%,#000),0 12px 18px var(--ex)}
+body.d3 .bdg{box-shadow:0 1px 0 var(--hl) inset,0 2px 0 rgba(0,0,0,.18);transform:translateZ(8px)}
+body.d3 .dst div{box-shadow:0 1px 0 var(--hl) inset,0 4px 0 color-mix(in srgb,var(--bd) 70%,#000),0 8px 10px var(--ex);transition:transform .2s}
+body.d3 .dst div:hover{transform:translateY(-4px) translateZ(14px) rotateX(8deg)}
+body.d3 .dc::before{height:4px;box-shadow:0 2px 6px var(--c)}
+body.d3 #login{transform-style:preserve-3d;transform:perspective(900px) rotateX(5deg)}
+/* نمودارها */
+body.d3 .charts svg,body.d3 svg[viewBox]{overflow:visible}
+body.d3 .charts svg{filter:drop-shadow(0 10px 8px var(--ex));transform:perspective(900px) rotateX(10deg);transform-origin:50% 100%;transition:transform .4s}
+body.d3 .charts svg:hover{transform:perspective(900px) rotateX(2deg) translateY(-4px)}
+body.d3 svg[viewBox="0 0 120 120"]{transform:perspective(420px) rotateX(48deg) !important;filter:drop-shadow(0 16px 6px var(--ex)) drop-shadow(0 6px 0 rgba(0,0,0,.28))}
+body.d3 svg polyline{filter:drop-shadow(0 4px 3px var(--ex))}
+body.d3 svg circle[r="4"]{filter:drop-shadow(0 3px 2px var(--ex))}
+body.d3 svg .d3s{pointer-events:none}
+/* دکمه روشن/خاموش 3D */
+.d3t{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;border:0;border-radius:12px;padding:8px 14px;font:700 13px Vazirmatn,Tahoma,sans-serif;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 5px 0 color-mix(in srgb,var(--c) 55%,#000),0 10px 16px #0004;transition:transform .08s,box-shadow .08s}
+.d3t:active{transform:translateY(5px);box-shadow:0 0 0 #000}
+@media (max-width:640px){body.d3 .card:hover,body.d3 .dc:hover{--tz:0px}body.d3 .charts svg{transform:perspective(900px) rotateX(6deg)}}
+@media (prefers-reduced-motion:reduce){body.d3 main>*{animation:none}body.d3 *{transition-duration:.01s!important}}
+@media print{.d3t{display:none}body.d3::before{display:none}body.d3 *{transform:none!important;box-shadow:none!important;filter:none!important;animation:none!important}body.d3 td,body.d3 th{border:1px solid #999!important}body.d3 table{border-collapse:collapse!important}}
 </style>
 <script>/*!
 
@@ -951,6 +1039,68 @@ R=function(){
  var d=D;ROOT=normRoot(d,d&&d.user);ROOT.user=ROOT.user||null;
  setActive(lsg('cm_act')||ROOT.order[0]);saveLocal();S.tab=HOME})();
 R();
+</script>
+<script>
+(function(){
+var B=document.body,KEY='cm_3d';
+try{if(localStorage.getItem(KEY)==='0')B.classList.remove('d3');else B.classList.add('d3')}catch(e){B.classList.add('d3')}
+var btn=document.createElement('button');btn.className='d3t';btn.type='button';
+function lab(){btn.textContent=B.classList.contains('d3')?'🧊 سه‌بعدی: روشن':'▫️ سه‌بعدی: خاموش'}
+btn.onclick=function(){var on=B.classList.toggle('d3');try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}lab();if(on)enh(document.body);else clean()};
+lab();B.appendChild(btn);
+var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* چرخش کارت‌ها دنبال نشانگر */
+if(fine&&!calm){
+var cur=null;
+B.addEventListener('pointermove',function(e){
+ if(!B.classList.contains('d3'))return;
+ var t=e.target.closest&&e.target.closest('.card,.dc,.kp,.sch');
+ if(cur&&cur!==t)rst(cur);
+ cur=t;if(!t)return;
+ if(t.matches('.card')&&t.querySelector('table,.sc,input,select,textarea')&&t.offsetHeight>380)return;
+ var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k=t.matches('.kp,.sch')?10:4;
+ t.classList.add('tl');
+ t.style.setProperty('--ry',((x-.5)*k*-1).toFixed(2)+'deg');
+ t.style.setProperty('--rx',((y-.5)*k).toFixed(2)+'deg');
+ t.style.setProperty('--gx',(x*100)+'%');t.style.setProperty('--gy',(y*100)+'%');
+},{passive:true});
+B.addEventListener('pointerleave',function(){if(cur)rst(cur);cur=null},true);
+function rst(t){t.classList.remove('tl');t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}
+}
+/* نمودارهای سه‌بعدی: ستون‌های منشوری و خط‌های ضخیم */
+var NS='http://www.w3.org/2000/svg';
+function mk(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);e.setAttribute('class','d3s');return e}
+function enh(root){
+ if(!B.classList.contains('d3'))return;
+ var svs=(root.querySelectorAll?root.querySelectorAll('svg[viewBox]'):[]);
+ Array.prototype.forEach.call(svs,function(s){
+  if(s.__d3)return;s.__d3=1;
+  Array.prototype.forEach.call(s.querySelectorAll('rect'),function(r){
+   var w=+r.getAttribute('width'),h=+r.getAttribute('height'),x=+r.getAttribute('x'),y=+r.getAttribute('y'),f=r.getAttribute('fill');
+   if(!(w>0&&h>0)||w>70||!f||f==='none'||/^url/.test(f))return;
+   var d=Math.max(3,Math.min(9,w*.38)),P=r.parentNode;
+   var side=mk('polygon',{points:(x+w)+','+y+' '+(x+w+d)+','+(y-d)+' '+(x+w+d)+','+(y+h-d)+' '+(x+w)+','+(y+h),fill:f}),
+       sh=mk('polygon',{points:(x+w)+','+y+' '+(x+w+d)+','+(y-d)+' '+(x+w+d)+','+(y+h-d)+' '+(x+w)+','+(y+h),fill:'#000','fill-opacity':.32}),
+       top=mk('polygon',{points:x+','+y+' '+(x+d)+','+(y-d)+' '+(x+w+d)+','+(y-d)+' '+(x+w)+','+y,fill:'#fff','fill-opacity':.45}),
+       base=mk('polygon',{points:x+','+y+' '+(x+d)+','+(y-d)+' '+(x+w+d)+','+(y-d)+' '+(x+w)+','+y,fill:f});
+   r.setAttribute('rx',1.5);
+   P.insertBefore(side,r.nextSibling);P.insertBefore(sh,side.nextSibling);P.insertBefore(base,sh.nextSibling);P.insertBefore(top,base.nextSibling);
+  });
+  Array.prototype.forEach.call(s.querySelectorAll('polyline'),function(p){
+   var c=p.cloneNode(false);c.setAttribute('class','d3s');c.setAttribute('transform','translate(0,5)');c.setAttribute('stroke','#000');c.setAttribute('stroke-opacity','.28');c.style.filter='none';
+   p.parentNode.insertBefore(c,p);
+  });
+ });
+}
+function clean(){Array.prototype.forEach.call(document.querySelectorAll('.d3s'),function(e){e.remove()});Array.prototype.forEach.call(document.querySelectorAll('svg'),function(s){s.__d3=0})}
+var q=0;
+new MutationObserver(function(m){
+ if(!B.classList.contains('d3')||q)return;
+ q=requestAnimationFrame(function(){q=0;enh(document.body)});
+}).observe(document.getElementById('app')||B,{childList:true,subtree:true});
+enh(document.body);
+})();
+
 </script>
 </body>
 </html>
