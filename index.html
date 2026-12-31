@@ -1018,7 +1018,7 @@ function navHtml(){
  var btn=function(i,lb){return'<button class="'+(i==S.tab?'on':'')+'" style="--c:'+CL[i][0]+';--c2:'+CL[i][1]+'" onclick="S.menu=false;S.grp=undefined;sv(\'tab\','+i+')">'+lb+'</button>'};
  var open=grpOpen(),h='<div class="nvh"><div class="nvi">🎓</div><div><b>پنل مدرسه</b><div class="mu" style="font-size:12px">'+esc(nm)+'</div></div></div>';
  h+='<div class="mcl"><b>🏫 مدرسه‌ی فعال</b><select style="width:100%" onchange="goSchool(this.value)">'+schoolOpts()+'</select><div class="mu" style="font-size:12px">فقط اطلاعات همین مدرسه نمایش داده می‌شود.</div></div>';
- h+=btn(HOME,TABS[HOME])+btn(11,TABS[11]);
+ h+=btn(HOME,TABS[HOME])+btn(11,TABS[11])+btn(PT,TABS[PT]);
  h+='<button style="--c:#6a1b9a;--c2:#ab47bc" onclick="S.grp='+(!open)+';R()">'+(open?'▾':'◂')+' 🗂 مدیریت کلاس</button>';
  if(open){h+='<div class="sub">';for(var i=0;i<HOME;i++)if(i!=11)h+=btn(i,TABS[i]);h+='</div>'}
  return h+'<hr class="msep">'+cloudMenu()+'<div class="nuser"><div class="nav">'+esc(ini)+'</div><div><b>'+esc((u.f||'')+' '+(u.l||''))+'</b><div class="mu" style="font-size:12px">'+esc(u.s||'')+'</div></div></div>'}
@@ -1029,11 +1029,63 @@ R=function(){
  if(S.stu||/#student/.test(location.hash)){stuRender();return}
  if(!D.user){a.innerHTML=login()+shell(cloudMenu());return}
  if(!CL[S.tab])S.tab=HOME;
- var fns=[tSchool,tClasses,tStu,tWeek,tAtt,tScores,tExams,tAvg,tRep,tDash,tCardPlus,tAcc,tMonthCompare,tStudentTrend,tClassRank,tSms,tAttRep,tTerm1,tTerm1Dash,tTerm2,tHome],u=D.user,fn=fns[S.tab]||tHome;
+ var fns=[tSchool,tClasses,tStu,tWeek,tAtt,tScores,tExams,tAvg,tRep,tDash,tCardPlus,tAcc,tMonthCompare,tStudentTrend,tClassRank,tSms,tAttRep,tTerm1,tTerm1Dash,tTerm2,tHome,tPaper],u=D.user,fn=fns[S.tab]||tHome;
  a.setAttribute('style','--c:'+CL[S.tab][0]+';--c2:'+CL[S.tab][1]);
- a.innerHTML='<header><div><b>'+esc(D.school.name||'مدرسه بدون نام')+'</b><br><small>'+esc(u.f+' '+u.l)+' — '+esc(u.s)+' — سال تحصیلی '+fa(u.y)+'-'+fa(+u.y+1)+'</small></div><div class="hrt np">'+schoolSel()+'<button class="b thb" onclick="thm()" title="تم تیره/روشن">'+(effTheme()=='dark'?'☀️':'🌙')+'</button></div>'+cbadge()+'<button class="b d" onclick="logout()">خروج</button></header>'+shell(navHtml())+'<main>'+(S.tab==SMS_TAB||S.tab==ATT_TAB||S.tab==HOME?'':xbar())+fn()+'</main>';
+ a.innerHTML='<header><div><b>'+esc(D.school.name||'مدرسه بدون نام')+'</b><br><small>'+esc(u.f+' '+u.l)+' — '+esc(u.s)+' — سال تحصیلی '+fa(u.y)+'-'+fa(+u.y+1)+'</small></div><div class="hrt np">'+schoolSel()+'<button class="b thb" onclick="thm()" title="تم تیره/روشن">'+(effTheme()=='dark'?'☀️':'🌙')+'</button></div>'+cbadge()+'<button class="b d" onclick="logout()">خروج</button></header>'+shell(navHtml())+'<main>'+(S.tab==SMS_TAB||S.tab==ATT_TAB||S.tab==HOME||S.tab==PT?'':xbar())+fn()+'</main>';
  if(S.tab==SMS_TAB)smsCnt();
 };
+/* ===== برگه‌ی امتحان اسکن‌شده ===== */
+var PT=21,PD={id:'',pages:[],title:'',score:'',note:''},PL={k:'',list:null},PBUSY=false;
+TABS[PT]='📄 برگه امتحان';CL[PT]=['#ad1457','#ec407a'];
+var _cardOfP=cardOf;cardOf=function(s){var c=_cardOfP(s);if(s.pk)c.pk=s.pk;return c};
+function newPk(){var a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+function pSel(id){if(PD.pages.length&&id!=PD.id&&!confirm('برگه‌ی ذخیره‌نشده حذف شود؟'))return R();PD={id:id,pages:[],title:PD.title,score:'',note:''};PL={k:'',list:null};R()}
+function pImg(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),i=new Image();i.onload=function(){var k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.72))};i.onerror=function(){URL.revokeObjectURL(u);no()};i.src=u})}
+async function pAdd(inp){var f=Array.from(inp.files||[]);inp.value='';for(var i=0;i<f.length;i++){try{PD.pages.push(await pImg(f[i]))}catch(e){alert('این فایل تصویر قابل‌خواندن نیست')}}R()}
+function pRot(n){var i=new Image();i.onload=function(){var c=document.createElement('canvas');c.width=i.height;c.height=i.width;var x=c.getContext('2d');x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(i,0,0);PD.pages[n]=c.toDataURL('image/jpeg',.85);R()};i.src=PD.pages[n]}
+function pDrop(n){PD.pages.splice(n,1);R()}
+async function pSave(){var s=sById(PD.id);if(!s||PBUSY)return;if(!PD.pages.length)return alert('اول برگه را اسکن کنید');if(!PD.title.trim())return alert('عنوان امتحان را بنویسید');
+  if(!s.pk){s.pk=newPk();save()}var d=PD;PBUSY=true;R();
+  try{var r=await sbq('/rest/v1/cm_papers',{method:'POST',body:JSON.stringify({pkey:s.pk,title:d.title.trim(),score:d.score.trim(),note:d.note.trim(),pages:d.pages})});
+    if(r.status==404)alert('ابتدا فایل cm-papers.sql را در Supabase اجرا کنید');else if(!r.ok)alert('ذخیره نشد (خطای '+r.status+')');
+    else{d.pages=[];d.score='';d.note='';PL={k:'',list:null};var msg='✅ برگه ذخیره شد';
+      if(s.uname){try{hClear(s.uname);await pushCards()}catch(e){msg+='\nولی انتشار ناموفق بود؛ در تب حساب‌ها «انتشار کارنامه‌ها» را بزنید.'}}else msg+='\nبرای اینکه دانش‌آموز ببیند، برایش نام کاربری و رمز بسازید.';alert(msg)}
+  }catch(e){alert('ذخیره نشد؛ اینترنت و ورود ابری را بررسی کنید')}PBUSY=false;R()}
+async function pLoad(s){var k=s.id;PL={k:k,list:null};if(!s.pk){PL.list=[];return R()}
+  try{var r=await sbq('/rest/v1/cm_papers?pkey=eq.'+s.pk+'&select=id,title,score,note,pages&order=created_at.desc');PL={k:k,list:r.ok?await r.json():[],err:r.ok?'':(r.status==404?'ابتدا فایل cm-papers.sql را در Supabase اجرا کنید':'خطا در دریافت برگه‌ها')}}catch(e){PL={k:k,list:[],err:'اتصال برقرار نیست'}}R()}
+async function pDel(id){if(!confirm('این برگه حذف شود؟'))return;try{var r=await sbq('/rest/v1/cm_papers?id=eq.'+id,{method:'DELETE'});if(!r.ok)throw 0}catch(e){return alert('حذف نشد')}PL={k:'',list:null};R()}
+function paperHtml(p,extra){return'<div class="card"><h4>'+esc(p.title)+(p.score?' — نمره: '+esc(fa(p.score)):'')+'</h4>'+(p.note?'<p>📝 '+esc(p.note)+'</p>':'')+(p.pages||[]).filter(function(u){return/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u)}).map(function(u,i){return'<a download="paper-'+(i+1)+'.jpg" href="'+u+'"><img alt="صفحه '+(i+1)+'" src="'+u+'" style="max-width:100%;display:block;margin:8px auto;border:1px solid #ccc;border-radius:8px"></a>'}).join('')+(extra||'')+'</div>'}
+function tPaper(){
+  if(!CS.s)return'<div class="card">برای ذخیره‌ی برگه‌ها، ابتدا از منوی ☰ وارد حساب ابری شوید.</div>';
+  if(!grades().length)return'<div class="card">ابتدا کلاس و دانش‌آموز تعریف کنید.</div>';
+  if(grades().indexOf(S.gr)<0)S.gr=grades()[0];
+  var secs=D.classes.filter(function(c){return c.grade==S.gr}).map(function(c){return c.sec});if(S.ss&&secs.indexOf(S.ss)<0)S.ss='';
+  var st=stList(),s=st.filter(function(x){return x.id==PD.id})[0];
+  var h='<div class="card"><h3>برگه امتحان</h3><div class="row">'+gsel('gr')+'<select onchange="sv(\'ss\',this.value)"><option value="">همه شعبه‌ها</option>'+secs.map(function(x){return'<option value="'+esc(x)+'" '+(S.ss==x?'selected':'')+'>شعبه '+esc(x)+'</option>'}).join('')+'</select>'
+    +'<select onchange="pSel(this.value)"><option value="">— انتخاب دانش‌آموز —</option>'+st.map(function(x){return'<option value="'+x.id+'" '+(s&&s.id==x.id?'selected':'')+'>'+sname(x)+(x.uname?' ✅':'')+'</option>'}).join('')+'</select></div></div>';
+  if(!s)return h;
+  var has=!!s.uname;
+  h+='<div class="card"><h3>حساب ورود</h3><div class="row"><input id="un_'+s.id+'" dir="ltr" placeholder="نام کاربری" autocapitalize="none" autocomplete="off" '+(has?'readonly':'')+' value="'+esc(s.uname||'')+'"><input id="pw_'+s.id+'" dir="ltr" placeholder="'+(has?'رمز جدید':'رمز (حداقل ۶ نویسه)')+'" autocomplete="off" value="'+esc(S.pw[s.id]||'')+'"><button class="b" onclick="accSave(\''+s.id+'\')">'+(has?'تغییر رمز':'ساخت حساب')+'</button></div><p class="mu">لینک ورود دانش‌آموز:<br><b dir="ltr" style="word-break:break-all">'+esc(location.href.split('#')[0]+'#student')+'</b></p></div>';
+  var inp=function(k,ph){return'<input placeholder="'+ph+'" value="'+esc(PD[k])+'" oninput="PD.'+k+'=this.value">'};
+  h+='<div class="card"><h3>اسکن برگه‌ی تصحیح‌شده</h3><div class="row">'+inp('title','عنوان امتحان')+inp('score','نمره')+inp('note','توضیح دبیر')+'</div><div class="row"><label class="b">📷 دوربین<input type="file" accept="image/*" capture="environment" hidden onchange="pAdd(this)"></label><label class="b">🖼 انتخاب عکس<input type="file" accept="image/*" multiple hidden onchange="pAdd(this)"></label></div>'
+    +PD.pages.map(function(u,i){return'<div style="margin:8px 0"><img src="'+u+'" style="max-width:100%;max-height:320px;display:block"><button class="b" onclick="pRot('+i+')">↻ چرخش</button> <button class="b d" onclick="pDrop('+i+')">حذف صفحه</button></div>'}).join('')
+    +'<button class="b" '+(PBUSY?'disabled':'')+' onclick="pSave()">'+(PBUSY?'در حال ذخیره…':'💾 ذخیره و انتشار')+'</button></div>';
+  if(PL.k!==s.id){setTimeout(function(){if(PL.k!==s.id)pLoad(s)},0);return h+'<div class="card">در حال دریافت برگه‌ها…</div>'}
+  if(!PL.list)return h+'<div class="card">در حال دریافت برگه‌ها…</div>';
+  if(PL.err)return h+'<div class="card">'+PL.err+'</div>';
+  return h+PL.list.map(function(p){return paperHtml(p,'<button class="b d" onclick="pDel(\''+p.id+'\')">حذف برگه</button>')}).join('')}
+/* سمت دانش‌آموز */
+var SP={for:null,list:null,err:''};
+async function spLoad(){var me=S.stu,c=S.sc;SP={for:me,list:null,err:''};
+  try{var r=await fetch(SB_URL+'/rest/v1/rpc/cm_student_papers',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_username:c.u,p_password:c.p})});var j=r.ok?await r.json():null;
+    if(SP.for!==me)return;if(Array.isArray(j))SP.list=j;else{SP.list=[];SP.err='دریافت برگه‌ها ممکن نشد'}}catch(e){if(SP.for!==me)return;SP.list=[];SP.err='اتصال به اینترنت برقرار نیست'}
+  if(S.stu===me)stuRender()}
+var _stuRP=stuRender;stuRender=function(){_stuRP();if(!S.stu||!S.sc){SP={for:null,list:null,err:''};return}
+  if(SP.for!==S.stu)spLoad();
+  var box=document.getElementById('app').lastElementChild,h='<div class="np"><h3>📄 برگه‌های امتحان من</h3>';
+  h+=!SP.list?'<div class="card">در حال دریافت…</div>':SP.err?'<div class="card">'+SP.err+'</div>':SP.list.length?SP.list.map(function(p){return paperHtml(p)}).join(''):'<div class="card">هنوز برگه‌ای ثبت نشده است.</div>';
+  box.insertAdjacentHTML('beforeend',h+'</div>')};
+
 /* راه‌اندازی: تبدیل داده‌ی قدیمی (یک مدرسه) به ساختار چندمدرسه‌ای */
 (function(){var th=lsg('cm_theme');if(th)document.documentElement.setAttribute('data-theme',th);
  var d=D;ROOT=normRoot(d,d&&d.user);ROOT.user=ROOT.user||null;
