@@ -608,11 +608,13 @@ var _lg3=login;login=function(){return _lg3()+'<p style="text-align:center"><a h
 /* ===== online class link + name/national-id accounts ===== */
 TABS[11]='🔑 حساب دانش‌آموزان';
 function nu(s){return String(s==null?'':s).trim().toLowerCase().replace(/\u200c/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,'_')}
-async function accSave(id,quiet){var s=sById(id),u=document.getElementById('un_'+id),p=document.getElementById('pw_'+id);if(!s||!u)return false;var un=nu(u.value),pw=en(p.value),had=!!s.uname;
+async function accSave(id,quiet){var s=sById(id),u=document.getElementById('un_'+id),p=document.getElementById('pw_'+id);if(!s||!u)return false;var un=nu(u.value),pw=en(p.value),had=!!s.uname,old=s.uname||'';
+ if([D].concat(D.schools||[]).some(function(c){return(c.students||[]).some(function(x){return x.id!==id&&x.uname===un})})){if(!quiet)alert(PE.taken);return 'taken'}
  if(!un){if(!quiet)alert('نام کاربری را وارد کنید');return 'username'}
  if(!pw){if(!quiet)alert(had?'برای به‌روزرسانی، رمز جدید را بنویسید':'رمز دلخواه را وارد کنید');return 'short'}
  var j=await rpcT('cm_set_login',{p_username:un,p_password:pw,p_student_ref:id});if(!j.ok){if(!quiet)alert(PE[j.err]||('خطا: '+j.err));return j.err}
  s.uname=un;S.pw[id]=pw;save();hClear(un);
+ if(old&&old!==un){hClear(old);var rm;try{rm=await rpcT('cm_remove_login',{p_username:old})}catch(e){rm={ok:false}}if(!rm.ok)alert('نام کاربری جدید ساخته شد ولی نام کاربری قبلی («'+old+'») حذف نشد و هنوز فعال است.')}
  if(quiet)return true;
  var pe='';try{await pushCards()}catch(e){pe='\nارسال کارنامه به سرور ناموفق بود؛ دکمه‌ی «انتشار کارنامه‌ها» را بزنید.'}
  var t=await sbTestLogin(un,pw);R();
@@ -1065,7 +1067,7 @@ function tPaper(){
     +'<select onchange="pSel(this.value)"><option value="">— انتخاب دانش‌آموز —</option>'+st.map(function(x){return'<option value="'+x.id+'" '+(s&&s.id==x.id?'selected':'')+'>'+sname(x)+(x.uname?' ✅':'')+'</option>'}).join('')+'</select></div></div>';
   if(!s)return h;
   var has=!!s.uname;
-  h+='<div class="card"><h3>حساب ورود</h3><div class="row"><input id="un_'+s.id+'" dir="ltr" placeholder="نام کاربری" autocapitalize="none" autocomplete="off" '+(has?'readonly':'')+' value="'+esc(s.uname||'')+'"><input id="pw_'+s.id+'" dir="ltr" placeholder="'+(has?'رمز جدید':'رمز (حداقل ۶ نویسه)')+'" autocomplete="off" value="'+esc(S.pw[s.id]||'')+'"><button class="b" onclick="accSave(\''+s.id+'\')">'+(has?'تغییر رمز':'ساخت حساب')+'</button></div><p class="mu">لینک ورود دانش‌آموز:<br><b dir="ltr" style="word-break:break-all">'+esc(location.href.split('#')[0]+'#student')+'</b></p></div>';
+  h+='<div class="card"><h3>حساب ورود</h3><div class="row"><input id="un_'+s.id+'" dir="ltr" placeholder="نام کاربری" autocapitalize="none" autocomplete="off" value="'+esc(s.uname||'')+'"><input id="pw_'+s.id+'" dir="ltr" placeholder="'+(has?'رمز جدید یا فعلی':'رمز (حداقل ۶ نویسه)')+'" autocomplete="off" value="'+esc(S.pw[s.id]||'')+'"><button class="b" onclick="accSave(\''+s.id+'\')">'+(has?'ذخیره تغییرات':'ساخت حساب')+'</button></div>'+(has?'<p class="mu">برای تغییر نام کاربری یا رمز، مقدار جدید را بنویسید و «ذخیره تغییرات» را بزنید. هنگام تغییر نام کاربری هم رمز باید نوشته شود.</p>':'')+'<p class="mu">لینک ورود دانش‌آموز:<br><b dir="ltr" style="word-break:break-all">'+esc(location.href.split('#')[0]+'#student')+'</b></p></div>';
   var inp=function(k,ph){return'<input placeholder="'+ph+'" value="'+esc(PD[k])+'" oninput="PD.'+k+'=this.value">'};
   h+='<div class="card"><h3>اسکن برگه‌ی تصحیح‌شده</h3><div class="row">'+inp('title','عنوان امتحان')+inp('score','نمره')+inp('note','توضیح دبیر')+'</div><div class="row"><label class="b">📷 دوربین<input type="file" accept="image/*" capture="environment" hidden onchange="pAdd(this)"></label><label class="b">🖼 انتخاب عکس<input type="file" accept="image/*" multiple hidden onchange="pAdd(this)"></label></div>'
     +PD.pages.map(function(u,i){return'<div style="margin:8px 0"><img src="'+u+'" style="max-width:100%;max-height:320px;display:block"><button class="b" onclick="pRot('+i+')">↻ چرخش</button> <button class="b d" onclick="pDrop('+i+')">حذف صفحه</button></div>'}).join('')
