@@ -549,7 +549,7 @@ function cardOf(s){
  var rk=function(mk){var me=avg(s.id,mk);if(me==null)return null;var all=mates.map(function(x){return avg(x.id,mk)}).filter(function(a){return a!=null});return(1+all.filter(function(a){return a>me}).length)+' از '+all.length};
  var u=D.user||{},c={v:1,school:D.school.name||'',subject:u.s||'',teacher:((u.f||'')+' '+(u.l||'')).trim(),year:u.y||'',name:s.fn+' '+s.ln,grade:s.grade,sec:s.sec||'',types:TY.slice(),scores:sc,exams:ex,att:at,abs:ab};
  if(D.portal&&D.portal.rank){c.rank=rk('');c.mrank={};sc.forEach(function(x){var m=x.d.slice(0,7);if(!c.mrank[m])c.mrank[m]=rk(m)})}
- var pv=D.portal||{};c.vis={sc:pv.sc!==false,ex:pv.ex!==false,at:pv.at!==false};
+ var pv=D.portal||{};c.vis={sc:pv.sc!==false,ex:pv.ex!==false,at:pv.at!==false,pp:pv.pp!==false};
  if(!c.vis.sc){c.scores=[];delete c.rank;delete c.mrank}if(!c.vis.ex)c.exams=[];if(!c.vis.at){c.att={};c.abs=[]}
  return c}
 async function pushCards(force){if(!CS.s)return 0;var L=D.students.filter(function(s){return s.uname});if(!L.length)return 0;var H={};try{H=JSON.parse(lsg('cm_ch')||'{}')}catch(e){}
@@ -572,7 +572,7 @@ function tAcc(){
  var h='<div class="card"><h3>حساب دانش‌آموزان</h3><div class="row">'+gsel('gr')+'<select onchange="sv(\'ss\',this.value)"><option value="">همه شعبه‌ها</option>'+secs.map(function(x){return'<option value="'+esc(x)+'" '+(S.ss==x?'selected':'')+'>شعبه '+esc(x)+'</option>'}).join('')+'</select></div>'
  +'<p>لینک ورود دانش‌آموزان:<br><b dir="ltr" style="word-break:break-all">'+esc(link)+'</b></p>'
  +'<label><input type="checkbox" '+(D.portal&&D.portal.rank?'checked':'')+' onchange="D.portal=D.portal||{};D.portal.rank=this.checked;save();pushCards(true).then(R)"> نمایش رتبه‌ی کلاسی به دانش‌آموز</label>'
- +'<div class="row" style="margin:8px 0"><b>بخش‌هایی که دانش‌آموز می‌بیند:</b>'+[['at','📅 حضور و غیاب'],['sc','📝 نمرات'],['ex','🧪 آزمون ماهانه']].map(function(z){return'<label style="margin-inline-end:12px"><input type="checkbox" '+((D.portal||{})[z[0]]!==false?'checked':'')+' onchange="D.portal=D.portal||{};D.portal.'+z[0]+'=this.checked;save();pushCards(true).then(R)"> '+z[1]+'</label>'}).join('')+'</div>'
+ +'<div class="row" style="margin:8px 0"><b>بخش‌هایی که دانش‌آموز می‌بیند:</b>'+[['at','📅 حضور و غیاب'],['sc','📝 نمرات'],['ex','🧪 آزمون ماهانه'],['pp','📄 برگه امتحان']].map(function(z){return'<label style="margin-inline-end:12px"><input type="checkbox" '+((D.portal||{})[z[0]]!==false?'checked':'')+' onchange="D.portal=D.portal||{};D.portal.'+z[0]+'=this.checked;save();pushCards(true).then(R)"> '+z[1]+'</label>'}).join('')+'</div>'
  +'<div class="row"><button class="b" onclick="accCard()">انتشار کارنامه‌ها</button></div></div>';
  if(!st.length)return h+'<div class="card">دانش‌آموزی در این پایه ثبت نشده است.</div>';
  return h+'<div class="card sc"><table><tr><th>دانش‌آموز</th><th>نام کاربری</th><th>رمز</th><th>وضعیت</th><th></th></tr>'+st.map(function(s){var has=!!s.uname;return'<tr><td style="text-align:right">'+sname(s)+'</td><td><input id="un_'+s.id+'" dir="ltr" size="10" '+(has?'readonly':'')+' placeholder="نام کاربری" autocapitalize="none" autocomplete="off" value="'+esc(s.uname||'')+'"></td><td><input id="pw_'+s.id+'" dir="ltr" size="8" placeholder="'+(has?'رمز جدید':'رمز دلخواه')+'" autocomplete="off" value="'+esc(S.pw[s.id]||'')+'"></td><td>'+(has?'✅ فعال':'—')+'</td><td><button class="b" onclick="accSave(\''+s.id+'\')">'+(has?'به‌روزرسانی':'ایجاد')+'</button>'+(has?'<button class="b d" onclick="accDel(\''+s.id+'\')">×</button>':'')+'</td></tr>'}).join('')+'</table></div><p class="mu">نام کاربری: حروف انگلیسی کوچک، عدد و . _ - (۳ تا ۴۰ نویسه)؛ رمز: حداقل ۶ نویسه. رمزها قابل بازیابی نیستند؛ برای فراموشی، رمز جدید بنویسید و «به‌روزرسانی» بزنید. نام کاربری بعد از ساخت قابل تغییر نیست (حذف و دوباره بسازید).</p>'}
@@ -586,7 +586,7 @@ function stuOut(){S.stu=null;R()}
 function stuHtml(c){
  var T=c.types||[],sc=c.scores||[],ex=c.exams||[],at=c.att||{},ab=c.abs||[],ms={},V=c.vis||{sc:1,ex:1,at:1};
  sc.forEach(function(x){ms[x.d.slice(0,7)]=1});ex.forEach(function(x){ms[x.y+'/'+p2(x.m)]=1});for(var k in at)ms[k]=1;
- var mk=Object.keys(ms).sort();if(!mk.length)return'<div class="card">'+((V.sc||V.ex||V.at)?'هنوز اطلاعاتی برای شما ثبت نشده است.':'دبیر هنوز بخشی را برای نمایش فعال نکرده است.')+'</div>';
+ var mk=Object.keys(ms).sort();if(!mk.length)return'<div class="card">'+((V.sc||V.ex||V.at||V.pp!==false)?'هنوز اطلاعاتی برای شما ثبت نشده است.':'دبیر هنوز بخشی را برای نمایش فعال نکرده است.')+'</div>';
  if(!S.sMo||!ms[S.sMo])S.sMo=mk[mk.length-1];var m=S.sMo,v=function(x){return x.v},q=sc.filter(function(x){return x.d.slice(0,7)==m}),am=mean(q.map(v)),all=mean(sc.map(v)),a=at[m]||{p:0,a:0,l:0,e:0},
  e=ex.filter(function(x){return x.y+'/'+p2(x.m)==m})[0],mn=MN[+m.slice(5,7)-1]+' '+fa(m.slice(0,4)),F=function(x){return x==null?'-':fa(x)};
  var K=[];if(V.sc){K.push(['میانگین '+MN[+m.slice(5,7)-1],F(am),'#2f6fed,#6aa0ff']);K.push(['میانگین کل',F(all),'#16a085,#4fd1b5'])}if(V.ex)K.push(['آزمون ماهانه',e?fa(e.v):'-','#e67e22,#ffb15c']);if(V.at)K.push(['غیبت',fa(a.a),'#e74c3c,#ff8a80']);
@@ -1100,7 +1100,7 @@ async function spLoad(){var me=S.stu,c=S.sc;SP={for:me,list:null,err:''};
   try{var r=await fetch(SB_URL+'/rest/v1/rpc/cm_student_papers',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_username:c.u,p_password:c.p})});var j=r.ok?await r.json():null;
     if(SP.for!==me)return;if(Array.isArray(j))SP.list=j;else{SP.list=[];SP.err='دریافت برگه‌ها ممکن نشد'}}catch(e){if(SP.for!==me)return;SP.list=[];SP.err='اتصال به اینترنت برقرار نیست'}
   if(S.stu===me)stuRender()}
-var _stuRP=stuRender;stuRender=function(){_stuRP();if(!S.stu||!S.sc){SP={for:null,list:null,err:''};return}
+var _stuRP=stuRender;stuRender=function(){_stuRP();if(!S.stu||!S.sc||(S.stu.vis&&S.stu.vis.pp===false)){SP={for:null,list:null,err:''};return}
   if(SP.for!==S.stu)spLoad();
   var box=document.getElementById('app').lastElementChild,h='<div class="np"><h3>📄 برگه‌های امتحان من</h3>';
   h+=!SP.list?'<div class="card">در حال دریافت…</div>':SP.err?'<div class="card">'+SP.err+'</div>':SP.list.length?SP.list.map(function(p){return paperHtml(p)}).join(''):'<div class="card">هنوز برگه‌ای ثبت نشده است.</div>';

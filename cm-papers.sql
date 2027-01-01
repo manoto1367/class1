@@ -57,3 +57,17 @@ begin
 end $$;
 revoke all on function public.cm_student_seen(text,text,uuid) from public;
 grant execute on function public.cm_student_seen(text,text,uuid) to anon, authenticated;
+
+-- اگر دبیر «برگه امتحان» را خاموش کرده باشد، برگه‌ای ارسال نمی‌شود
+create or replace function public.cm_student_papers(p_username text, p_password text)
+returns jsonb language plpgsql volatile security definer set search_path = public, extensions as $$
+declare j jsonb;
+begin
+  j := public.cm_student_login(p_username => p_username, p_password => p_password);
+  if coalesce(j->>'ok','') <> 'true' or coalesce(j->'card'->>'pk','') = ''
+     or coalesce(j->'card'->'vis'->>'pp','true') = 'false' then
+    return '[]'::jsonb;
+  end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('id',id,'title',title,'score',score,'note',note,'pages',pages) order by created_at desc)
+    from public.cm_papers where pkey = j->'card'->>'pk'), '[]'::jsonb);
+end $$;
